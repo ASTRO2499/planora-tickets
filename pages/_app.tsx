@@ -3,6 +3,7 @@ import type { AppProps } from 'next/app'
 import Layout from '../components/Layout'
 import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const gpt5Enabled = process.env.NEXT_PUBLIC_ENABLE_GPT5 === 'true'
@@ -10,6 +11,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     <Layout>
       <Component {...pageProps} gpt5Enabled={gpt5Enabled} />
       <Analytics />
+      <SpeedInsights />
       <Toaster
         position="top-center"
         toastOptions={{
